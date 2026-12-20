@@ -37,11 +37,9 @@ a:focus-visible { outline: 3px solid var(--orange); outline-offset: 5px; }
 
 .site-header { position: sticky; top: 0; z-index: 50; background: rgba(7, 20, 28, .88); border-bottom: 1px solid var(--line); backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px); }
 .header-inner { min-height: 5.5rem; display: flex; align-items: center; gap: 3rem; }
-.brand { display: inline-flex; align-items: center; gap: .7rem; font: 700 1.15rem/1 var(--font-display); letter-spacing: -.07em; white-space: nowrap; }
-.brand-dot { color: var(--mint); }
-.brand-mark { display: grid; grid-template-columns: repeat(2, .35rem); grid-template-rows: repeat(2, .35rem); gap: .16rem; transform: rotate(-14deg); }
-.brand-mark span { border-radius: 2px; background: var(--mint); }
-.brand-mark span:nth-child(2), .brand-mark span:nth-child(3) { opacity: .5; }
+.brand { display: inline-flex; align-items: center; border-radius: 50%; transition: transform .25s ease; }
+.brand:hover { transform: scale(1.06); }
+.brand-photo { width: 2.75rem; height: 2.75rem; border-radius: 50%; object-fit: cover; object-position: center top; display: block; background: radial-gradient(circle at 50% 35%, #235052, #0a212a 72%); border: 1.5px solid rgba(157, 240, 196, .55); box-shadow: 0 0 18px rgba(157, 240, 196, .14); }
 .nav { display: flex; gap: clamp(1rem, 3vw, 2.6rem); align-items: center; margin-inline: auto; }
 .nav a { position: relative; padding: .4rem 0; color: var(--muted); font-size: .9rem; font-weight: 600; transition: color .2s ease; }
 .nav a::after { content: ""; position: absolute; left: 0; right: 100%; bottom: 0; height: 1px; background: var(--mint); transition: right .25s ease; }
@@ -267,7 +265,7 @@ h2 em { color: var(--mint); font-style: normal; }
   html { scroll-behavior: auto; }
   *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
   .hero-enter, .reveal, .motion-ready .reveal.will-reveal { opacity: 1 !important; transform: none !important; }
-  .button:hover, .header-contact:hover, .project-card:hover, .project-card:focus-within, .featured-project:hover .screen-screen { transform: none !important; }
+  .brand:hover, .button:hover, .header-contact:hover, .project-card:hover, .project-card:focus-within, .featured-project:hover .screen-screen { transform: none !important; }
   .button:hover span, .text-link:hover span, .inline-link:hover span, .project-action:hover span, .contact-detail:hover span { transform: none !important; }
   .tech-list li { transform: none !important; }
 }
