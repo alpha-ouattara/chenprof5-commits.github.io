@@ -1,494 +1,103 @@
 <!doctype html>
 <html lang="fr">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#08080a">
-  <meta name="description" content="Portfolio d'Alpha Yaya Ouattara, élève ingénieur en génie logiciel à l'École Polytechnique de Ouagadougou. Projets web, mobile, IA et automatisation.">
-  <title>Alpha Yaya Ouattara — Portfolio · Génie logiciel</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="./style.css?v=5">
-  <script src="./script.js?v=5" defer></script>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Alpha Yaya Ouattara, élève ingénieur en génie logiciel</title>
+<meta name="description" content="Applications mobiles et web par Alpha Yaya Ouattara, élève ingénieur à l'École Polytechnique de Ouagadougou.">
+<meta property="og:title" content="Alpha Yaya Ouattara, génie logiciel">
+<meta property="og:image" content="https://chenprof5-commits.github.io/smartbudget-poster.jpg">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 8'><path fill='%231c2663' d='M0 0h8v8H0z'/><path fill='%23f2b431' d='M2 0h1v8H2zM5 0h1v8H5z'/></svg>">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&family=Instrument+Sans:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css?v=6">
+<script src="script.js?v=6" defer></script>
 </head>
 <body>
-  <div class="preloader" id="preloader" aria-hidden="true">
-    <div class="preloader-inner">
-      <span class="preloader-mark">AY<span class="accent-dot">.</span></span>
-      <div class="preloader-bar"><span></span></div>
-    </div>
+<header>
+  <a class="brand" href="#top">Alpha Yaya Ouattara</a>
+  <nav aria-label="Navigation principale"><a href="#projets">Projets</a><a href="#parcours">Parcours</a><a href="#competences">Compétences</a><a href="#contact">Contact</a></nav>
+</header>
+<main>
+<section class="hero" id="top">
+  <div class="intro">
+    <h1>Alpha Yaya Ouattara</h1>
+    <p class="lead">Élève ingénieur en génie logiciel à Ouagadougou. Je construis des applications mobiles et web qui répondent à des besoins d’ici.</p>
+    <p class="actions"><a class="btn" href="#projets">Voir mes projets</a><a class="btn alt" href="CV_Alpha_Yaya_OUATTARA.pdf" target="_blank" rel="noopener">Ouvrir mon CV</a></p>
   </div>
-  <div class="cursor-glow" aria-hidden="true"></div>
-  <div class="scroll-progress" aria-hidden="true"></div>
-  <a class="skip-link" href="#main">Aller au contenu</a>
+  <div class="photo"><img src="portrait.webp" width="800" height="800" alt="Portrait d’Alpha Yaya Ouattara" fetchpriority="high"></div>
+</section>
+<div class="weave" aria-hidden="true"></div>
 
-  <header class="site-header">
-    <div class="shell header-inner">
-      <a class="brand" href="#top" aria-label="Alpha Yaya Ouattara, retour en haut">
-        <img class="brand-photo" src="./portrait.png" alt="Alpha Yaya Ouattara" width="42" height="42" decoding="async">
-        <span class="brand-name">ALPHA YAYA<span class="accent-dot">.</span></span>
-      </a>
-
-      <nav class="nav" id="primary-nav" aria-label="Navigation principale">
-        <a href="#top">Accueil</a>
-        <a href="#projets">Projets</a>
-        <a href="#demo">Démo</a>
-        <a href="#parcours">Expériences</a>
-        <a href="#profil">Profil</a>
-      </nav>
-
-      <div class="header-right">
-        <a class="btn-header" href="#contact">Contact <span aria-hidden="true">↗</span></a>
-        <button class="menu-toggle" type="button" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="primary-nav">
-          <span></span><span></span>
-        </button>
-      </div>
+<section id="projets" class="wrap">
+  <h2>Mes projets</h2>
+  <article class="feature">
+    <video controls playsinline preload="none" poster="smartbudget-poster.jpg"><source src="smartbudget-demo.mp4" type="video/mp4"></video>
+    <div>
+      <h3>SmartBudget BF</h3>
+      <p>Le budget étudiant en FCFA. On écrit une dépense en langage courant, l’assistant FinBot la classe et met le solde à jour. Alertes, suivi des prêts, export PDF et mode hors ligne.</p>
+      <p class="tech">Flutter, Dart, Firebase. Android et iPhone.</p>
+      <a class="btn" href="https://smartbudget-bf.vercel.app/download" target="_blank" rel="noopener">Télécharger SmartBudget</a>
     </div>
-  </header>
-
-  <main id="main">
-    <!-- HERO -->
-    <section class="hero" id="top" aria-labelledby="hero-title">
-      <div class="hero-glow" aria-hidden="true"></div>
-      <div class="hero-bg-word" aria-hidden="true">PORTFOLIO</div>
-
-      <div class="shell hero-grid">
-        <div class="hero-left hero-enter hero-enter-1">
-          <p class="hero-script"><span class="mask-line">Bonjour, je suis</span></p>
-          <h1 id="hero-title" class="hero-name">
-            <span class="mask-line">ALPHA YAYA<span class="accent-dot">.</span></span>
-          </h1>
-          <p class="hero-role">ÉLÈVE INGÉNIEUR · GÉNIE LOGICIEL</p>
-          <p class="hero-desc">Je conçois des applications web, mobiles et des solutions numériques concrètes depuis l'École Polytechnique de Ouagadougou.</p>
-          <div class="hero-actions">
-            <a class="btn btn-primary" href="#contact">Me contacter <span aria-hidden="true">→</span></a>
-            <a class="btn btn-ghost" href="./CV_Alpha_Yaya_OUATTARA.pdf" target="_blank" rel="noopener noreferrer">Voir mon CV <span aria-hidden="true">↗</span></a>
-          </div>
-        </div>
-
-        <div class="hero-center hero-enter hero-enter-2">
-          <div class="portrait-wrap">
-            <img class="hero-portrait" src="./portrait.png" alt="Portrait d'Alpha Yaya Ouattara" width="800" height="800" fetchpriority="high" decoding="async">
-            <div class="portrait-fade" aria-hidden="true"></div>
-          </div>
-        </div>
-
-        <div class="hero-stats hero-enter hero-enter-3" aria-label="Chiffres clés">
-          <div class="stat-item">
-            <span class="stat-num" data-count="8" data-suffix="+">8+</span>
-            <span class="stat-label">Projets conçus &amp; livrés</span>
-          </div>
-          <div class="stat-item">
-            <span class="stat-num" data-count="4" data-suffix="+">4+</span>
-            <span class="stat-label">Années de formation EPO</span>
-          </div>
-          <div class="stat-item">
-            <span class="stat-num" data-count="6" data-suffix="">6</span>
-            <span class="stat-label">Langues parlées</span>
-          </div>
-        </div>
-      </div>
-
-      <a class="hero-scroll" href="#projets">
-        <span>Découvrir mes projets</span>
-        <span class="scroll-arrow" aria-hidden="true">↓</span>
-      </a>
-    </section>
-
-    <!-- BANDEAU TECH & ORGANISATIONS -->
-    <div class="marquee-band" aria-label="Technologies et organisations">
-      <div class="marquee-track">
-        <span>FLUTTER</span><span class="dot">◆</span>
-        <span>REACT NATIVE</span><span class="dot">◆</span>
-        <span>SPRING BOOT</span><span class="dot">◆</span>
-        <span>NEXT.JS</span><span class="dot">◆</span>
-        <span>NESTJS</span><span class="dot">◆</span>
-        <span>ANGULAR</span><span class="dot">◆</span>
-        <span>POSTGRESQL</span><span class="dot">◆</span>
-        <span>FIREBASE</span><span class="dot">◆</span>
-        <span>PYTHON</span><span class="dot">◆</span>
-        <span>JAVA</span><span class="dot">◆</span>
-        <span>FASO BOOLÉ</span><span class="dot">◆</span>
-        <span>MTK SERVICES</span><span class="dot">◆</span>
-        <span>EPO OUAGADOUGOU</span><span class="dot">◆</span>
-        <span>FLUTTER</span><span class="dot">◆</span>
-        <span>REACT NATIVE</span><span class="dot">◆</span>
-        <span>SPRING BOOT</span><span class="dot">◆</span>
-        <span>NEXT.JS</span><span class="dot">◆</span>
-        <span>NESTJS</span><span class="dot">◆</span>
-        <span>ANGULAR</span><span class="dot">◆</span>
-        <span>POSTGRESQL</span><span class="dot">◆</span>
-        <span>FIREBASE</span><span class="dot">◆</span>
-        <span>PYTHON</span><span class="dot">◆</span>
-        <span>JAVA</span><span class="dot">◆</span>
-        <span>FASO BOOLÉ</span><span class="dot">◆</span>
-        <span>MTK SERVICES</span><span class="dot">◆</span>
-        <span>EPO OUAGADOUGOU</span><span class="dot">◆</span>
-      </div>
+  </article>
+  <article class="tv">
+    <div>
+      <h3>PrimeFlix TV</h3>
+      <p>Une application de streaming pour Android TV et téléphone, avec son backend, un panneau d’administration, les abonnements et les codes d’activation.</p>
+      <p class="tech">React Native, Android, PostgreSQL, Vercel. Projet personnel.</p>
     </div>
+    <a class="btn gold" href="https://primeflix-tv-downloads.vercel.app/" target="_blank" rel="noopener">Page de téléchargement</a>
+  </article>
+  <div class="pair">
+    <article><h3>Préparation TOEIC et TOEFL</h3><p>Plateforme d’entraînement : QCM, textes à trous avec audio, évaluations et progression par niveau.</p><p class="tech">HTML, CSS, JavaScript, PHP. Projet de fin d’année, 2024–2025.</p></article>
+    <article><h3>Automatisation comptable</h3><p>Des macros Excel pour automatiser la gestion des comptes et fiabiliser le suivi administratif.</p><p class="tech">VBA, Excel. MTK Services Burkina, 2025.</p></article>
+  </div>
+</section>
 
-    <!-- PROJETS -->
-    <section class="section projects-section" id="projets" aria-labelledby="projects-title">
-      <div class="shell">
-        <div class="section-head reveal">
-          <div>
-            <p class="eyebrow">SÉLECTION DE TRAVAUX</p>
-            <h2 id="projects-title" class="display-title">DES PROJETS QUI <span>PARLENT.</span></h2>
-          </div>
-          <div class="filter-bar" role="tablist" aria-label="Filtrer les projets">
-            <button class="filter-btn is-active" type="button" role="tab" aria-selected="true" data-filter="all">Tous</button>
-            <button class="filter-btn" type="button" role="tab" aria-selected="false" data-filter="mobile">Mobile</button>
-            <button class="filter-btn" type="button" role="tab" aria-selected="false" data-filter="faso">Faso Boolé</button>
-            <button class="filter-btn" type="button" role="tab" aria-selected="false" data-filter="web">Web</button>
-            <button class="filter-btn" type="button" role="tab" aria-selected="false" data-filter="auto">Automatisation</button>
-          </div>
-        </div>
+<section class="faso">
+  <div class="wrap">
+    <h2>Quatre outils chez Faso Boolé</h2>
+    <p>De juillet à septembre 2026, j’ai participé à la conception de solutions numériques pour cette agence (ex-SND).</p>
+    <ul>
+      <li><h3>Appelés</h3><p>Gestion interne des appelés du service patriotique.</p></li>
+      <li><h3>Insertion</h3><p>Accompagnement du parcours d’insertion professionnelle des appelés.</p></li>
+      <li><h3>Réservistes</h3><p>Organisation et suivi des réservistes.</p></li>
+      <li><h3>Directions</h3><p>Collaboration entre les directions de l’agence.</p></li>
+    </ul>
+  </div>
+</section>
 
-        <div class="work-grid">
-          <article class="work-card reveal" data-category="mobile">
-            <div class="work-thumb thumb-smartbudget">
-              <img src="./smartbudget-poster.jpg" alt="Aperçu de SmartBudget BF" loading="lazy" decoding="async">
-              <span class="work-badge">Android · iPhone</span>
-            </div>
-            <div class="work-body">
-              <div class="work-meta">
-                <span class="work-index">01</span>
-                <span class="work-tag">Application mobile</span>
-              </div>
-              <h3>SmartBudget BF</h3>
-              <p>Suivi budgétaire en FCFA pour étudiants burkinabè : assistant IA FinBot, alertes temps réel, module de prêts et mode 100 % hors ligne.</p>
-              <ul class="chip-list"><li>Flutter</li><li>Dart</li><li>Firebase</li></ul>
-              <div class="work-links">
-                <a class="card-link" href="https://smartbudget-bf.vercel.app/download" target="_blank" rel="noopener noreferrer">Télécharger l'app <span aria-hidden="true">↗</span></a>
-                <a class="card-link-muted" href="#demo">Voir la démo ↓</a>
-              </div>
-            </div>
-          </article>
+<section id="parcours" class="wrap">
+  <h2>Mon parcours</h2>
+  <ol class="time">
+    <li><time>Depuis 2026</time><div><h3>Ingéniorat 3, génie logiciel</h3><p>École Polytechnique de Ouagadougou</p></div></li>
+    <li><time>Juil. à sept. 2026</time><div><h3>Conception de solutions numériques</h3><p>Faso Boolé (ex-SND)</p></div></li>
+    <li><time>Sept. à oct. 2025</time><div><h3>Stage de découverte</h3><p>MTK Services Burkina : automatisation, suivi de chantiers, gestion documentaire et parc informatique.</p></div></li>
+    <li><time>2024 à 2026</time><div><h3>Ingéniorat 1 et 2, génie informatique</h3><p>École Polytechnique de Ouagadougou</p></div></li>
+    <li><time>2022 à 2024</time><div><h3>Classes préparatoires intégrées</h3><p>École Polytechnique de Ouagadougou</p></div></li>
+  </ol>
+</section>
 
-          <article class="work-card reveal" data-category="mobile">
-            <div class="work-thumb thumb-primeflix" aria-hidden="true">
-              <div class="mock-tv">
-                <div class="mock-tv-bar"><span>PRIMEFLIX TV</span><span>● ● ●</span></div>
-                <div class="mock-tv-hero">
-                  <span class="mock-play">▶</span>
-                  <span>Streaming Android TV &amp; Mobile</span>
-                </div>
-                <div class="mock-tv-row"><span></span><span></span><span></span></div>
-              </div>
-              <span class="work-badge">Android TV</span>
-            </div>
-            <div class="work-body">
-              <div class="work-meta">
-                <span class="work-index">02</span>
-                <span class="work-tag">Projet personnel</span>
-              </div>
-              <h3>PrimeFlix TV</h3>
-              <p>Application de streaming conçue pour Android TV et smartphones, avec backend, panneau d'administration, abonnements et codes d'activation.</p>
-              <ul class="chip-list"><li>React Native</li><li>Android</li><li>Vercel</li><li>PostgreSQL</li></ul>
-              <div class="work-links">
-                <a class="card-link" href="https://primeflix-tv-downloads.vercel.app/" target="_blank" rel="noopener noreferrer">Accéder au téléchargement <span aria-hidden="true">↗</span></a>
-              </div>
-            </div>
-          </article>
+<section id="competences" class="wrap">
+  <h2>Ce que j’utilise</h2>
+  <dl>
+    <div><dt>Mobile</dt><dd>Flutter, Dart, React Native, Android</dd></div>
+    <div><dt>Web et serveur</dt><dd>HTML, CSS, JavaScript, PHP, Angular, Next.js, NestJS, Spring Boot</dd></div>
+    <div><dt>Langages</dt><dd>Python, Java, C, C++, VBA</dd></div>
+    <div><dt>Données</dt><dd>PostgreSQL, Firebase, Excel</dd></div>
+    <div><dt>Langues parlées</dt><dd>Français, anglais, mooré, dioula, mandarin, allemand</dd></div>
+  </dl>
+</section>
 
-          <article class="work-card reveal" data-category="faso">
-            <div class="work-thumb thumb-faso" aria-hidden="true">
-              <div class="mock-code">
-                <span class="mock-glyph">01</span>
-                <span class="mock-label">FASO BOOLÉ · GESTION INTERNE</span>
-              </div>
-              <span class="work-badge">Juil – Sept 2026</span>
-            </div>
-            <div class="work-body">
-              <div class="work-meta">
-                <span class="work-index">03</span>
-                <span class="work-tag">Faso Boolé (ex-SND)</span>
-              </div>
-              <h3>Gestion des appelés</h3>
-              <p>Participation à la conception d'une application à usage interne dédiée à la gestion des appelés du service patriotique.</p>
-              <ul class="chip-list"><li>Conception</li><li>Service national</li></ul>
-            </div>
-          </article>
-
-          <article class="work-card reveal" data-category="faso">
-            <div class="work-thumb thumb-faso" aria-hidden="true">
-              <div class="mock-code">
-                <span class="mock-glyph">02</span>
-                <span class="mock-label">FASO BOOLÉ · INSERTION</span>
-              </div>
-              <span class="work-badge">Juil – Sept 2026</span>
-            </div>
-            <div class="work-body">
-              <div class="work-meta">
-                <span class="work-index">04</span>
-                <span class="work-tag">Faso Boolé (ex-SND)</span>
-              </div>
-              <h3>Insertion des appelés</h3>
-              <p>Participation à la conception d'une solution numérique visant à faciliter le parcours d'insertion professionnelle des appelés.</p>
-              <ul class="chip-list"><li>Conception</li><li>Impact social</li></ul>
-            </div>
-          </article>
-
-          <article class="work-card reveal" data-category="faso">
-            <div class="work-thumb thumb-faso" aria-hidden="true">
-              <div class="mock-code">
-                <span class="mock-glyph">03</span>
-                <span class="mock-label">FASO BOOLÉ · RÉSERVISTES</span>
-              </div>
-              <span class="work-badge">Juil – Sept 2026</span>
-            </div>
-            <div class="work-body">
-              <div class="work-meta">
-                <span class="work-index">05</span>
-                <span class="work-tag">Faso Boolé (ex-SND)</span>
-              </div>
-              <h3>Gestion des réservistes</h3>
-              <p>Participation à la conception d'un outil numérique destiné à structurer et faciliter le suivi des réservistes.</p>
-              <ul class="chip-list"><li>Conception</li><li>Gestion</li></ul>
-            </div>
-          </article>
-
-          <article class="work-card reveal" data-category="faso">
-            <div class="work-thumb thumb-faso" aria-hidden="true">
-              <div class="mock-code">
-                <span class="mock-glyph">04</span>
-                <span class="mock-label">FASO BOOLÉ · DIRECTIONS</span>
-              </div>
-              <span class="work-badge">Juil – Sept 2026</span>
-            </div>
-            <div class="work-body">
-              <div class="work-meta">
-                <span class="work-index">06</span>
-                <span class="work-tag">Faso Boolé (ex-SND)</span>
-              </div>
-              <h3>Collaboration entre directions</h3>
-              <p>Participation à la conception d'une solution interne pour fluidifier la collaboration entre les différentes directions de l'agence.</p>
-              <ul class="chip-list"><li>Conception</li><li>Collaboration</li></ul>
-            </div>
-          </article>
-
-          <article class="work-card reveal" data-category="web">
-            <div class="work-thumb thumb-toeic" aria-hidden="true">
-              <div class="mock-code">
-                <span class="mock-glyph">Aa</span>
-                <span class="mock-label">QCM · AUDIO · PROGRESSION</span>
-              </div>
-              <span class="work-badge">2024 – 2025</span>
-            </div>
-            <div class="work-body">
-              <div class="work-meta">
-                <span class="work-index">07</span>
-                <span class="work-tag">Projet de fin d'année</span>
-              </div>
-              <h3>Préparation TOEIC / TOEFL</h3>
-              <p>Plateforme web interactive d'entraînement aux examens d'anglais : QCM, textes à trous avec audio, évaluations et progression automatique par niveau.</p>
-              <ul class="chip-list"><li>HTML</li><li>CSS</li><li>JavaScript</li><li>PHP</li></ul>
-            </div>
-          </article>
-
-          <article class="work-card reveal" data-category="auto">
-            <div class="work-thumb thumb-vba" aria-hidden="true">
-              <div class="mock-code">
-                <span class="mock-glyph">{ }</span>
-                <span class="mock-label">MACROS VBA · COMPTABILITÉ</span>
-              </div>
-              <span class="work-badge">MTK Services · 2025</span>
-            </div>
-            <div class="work-body">
-              <div class="work-meta">
-                <span class="work-index">08</span>
-                <span class="work-tag">Stage de découverte</span>
-              </div>
-              <h3>Automatisation comptable</h3>
-              <p>Développement de macros VBA sous Excel pour automatiser la gestion des comptes chez MTK Services Burkina et fiabiliser le suivi administratif.</p>
-              <ul class="chip-list"><li>VBA</li><li>Excel</li></ul>
-            </div>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <!-- DE L'IDÉE AU PRODUIT — SHOWCASE VIDÉO SMARTBUDGET BF -->
-    <section class="section demo-section" id="demo" aria-labelledby="demo-title">
-      <div class="shell demo-layout">
-        <div class="demo-copy reveal">
-          <p class="eyebrow">DÉMONSTRATION PRODUIT</p>
-          <h2 id="demo-title" class="display-title">DE L'IDÉE.<br><span>AU PRODUIT.</span></h2>
-          <p class="muted-copy"><strong>SmartBudget BF</strong> transforme une phrase naturelle en suivi budgétaire complet grâce à FinBot IA : solde en FCFA en direct, alertes, suivi des prêts, mode 100 % hors ligne et export PDF.</p>
-          <ul class="chip-list"><li>Flutter</li><li>Dart</li><li>Firebase</li><li>Android &amp; iPhone</li></ul>
-          <a class="btn btn-primary" href="https://smartbudget-bf.vercel.app/download" target="_blank" rel="noopener noreferrer">Télécharger SmartBudget BF <span aria-hidden="true">↗</span></a>
-        </div>
-
-        <div class="demo-stage reveal reveal-wipe">
-          <div class="video-frame">
-            <video class="project-video" controls playsinline webkit-playsinline preload="metadata" poster="./smartbudget-poster.jpg">
-              <source src="./smartbudget-demo.mp4" type="video/mp4">
-              Votre navigateur ne prend pas en charge la lecture vidéo.
-            </video>
-          </div>
-          <div class="demo-caption">
-            <span class="live-dot"></span>
-            <span>SmartBudget BF · Démo officielle (Android &amp; iPhone)</span>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- PARCOURS / EXPÉRIENCES -->
-    <section class="section experience-section" id="parcours" aria-labelledby="exp-title">
-      <div class="shell exp-layout">
-        <div class="exp-left reveal">
-          <p class="eyebrow">PARCOURS &amp; EXPÉRIENCES</p>
-          <h2 id="exp-title" class="display-title">CONTINUER D'APPRENDRE,<br><span>CONTINUER DE BÂTIR.</span></h2>
-
-          <div class="exp-list">
-            <article class="exp-row">
-              <span class="exp-date">JUIL — SEPT 2026</span>
-              <div class="exp-info">
-                <h3>Conception de solutions numériques</h3>
-                <p class="exp-org">Faso Boolé (ex-SND)</p>
-                <p>Participation à quatre solutions pour la gestion et l'insertion des appelés, les réservistes et la collaboration interne.</p>
-              </div>
-            </article>
-            <article class="exp-row">
-              <span class="exp-date">SEPT — OCT 2025</span>
-              <div class="exp-info">
-                <h3>Stage de découverte</h3>
-                <p class="exp-org">MTK Services Burkina · Ouagadougou</p>
-                <p>Automatisation des comptes avec VBA/Excel, suivi de chantiers, gestion documentaire et parc informatique.</p>
-              </div>
-            </article>
-          </div>
-        </div>
-
-        <div class="exp-right reveal">
-          <div class="highlight-box">
-            <p class="eyebrow">CAP SUR L'ESSENTIEL</p>
-            <h3 class="display-title">PETITS PAS.<br><span>GRAND IMPACT.</span></h3>
-            <p class="muted-copy">Chaque stage, projet académique ou produit personnel est une occasion de livrer un outil concret, propre et maintenable.</p>
-            <a class="btn btn-ghost" href="./CV_Alpha_Yaya_OUATTARA.pdf" target="_blank" rel="noopener noreferrer">Télécharger mon CV (PDF) <span aria-hidden="true">↗</span></a>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- PROFIL, FORMATION, COMPÉTENCES & CITATION ROUGE -->
-    <section class="section profile-section" id="profil" aria-labelledby="profile-title">
-      <div class="shell">
-        <div class="profile-head reveal">
-          <p class="eyebrow">À PROPOS &amp; EXPERTISE</p>
-          <h2 id="profile-title" class="display-title">PAS JUSTE DU CODE.<br><span>DES SOLUTIONS UTILES.</span></h2>
-        </div>
-
-        <div class="profile-grid">
-          <div class="profile-col reveal">
-            <h3 class="col-heading">STACK TECHNIQUE</h3>
-            <div class="skill-card">
-              <span class="skill-tag">01 · MOBILE</span>
-              <h4>React Native · Flutter · Dart · Android</h4>
-              <p>Applications natives et hybrides fluides, orientées terrain et mode hors ligne.</p>
-            </div>
-            <div class="skill-card">
-              <span class="skill-tag">02 · WEB &amp; BACKEND</span>
-              <h4>HTML · CSS · JS · PHP · Angular · Next.js · NestJS · Spring Boot</h4>
-              <p>Interfaces modernes, API robustes et architectures microservices.</p>
-            </div>
-            <div class="skill-card">
-              <span class="skill-tag">03 · LANGAGES &amp; DONNÉES</span>
-              <h4>Python · Java · C · C++ · PostgreSQL · Firebase · VBA/Excel</h4>
-              <p>Algorithmique, gestion de données et automatisation de processus.</p>
-            </div>
-          </div>
-
-          <div class="profile-col reveal">
-            <h3 class="col-heading">FORMATION &amp; LANGUES</h3>
-            <div class="edu-item">
-              <span class="edu-year">2026 — Aujourd'hui</span>
-              <h4>Ingéniorat 3 · Génie logiciel</h4>
-              <p>École Polytechnique de Ouagadougou (EPO)</p>
-            </div>
-            <div class="edu-item">
-              <span class="edu-year">2024 — 2026</span>
-              <h4>Ingéniorat 1 &amp; 2 · Génie informatique</h4>
-              <p>École Polytechnique de Ouagadougou (EPO)</p>
-            </div>
-            <div class="edu-item">
-              <span class="edu-year">2022 — 2024</span>
-              <h4>Classes préparatoires intégrées</h4>
-              <p>École Polytechnique de Ouagadougou (EPO)</p>
-            </div>
-            <div class="lang-block">
-              <span class="sub-label">Langues</span>
-              <ul class="chip-list">
-                <li>Français</li><li>Anglais</li><li>Mooré</li><li>Dioula</li><li>Mandarin</li><li>Allemand</li>
-              </ul>
-            </div>
-          </div>
-
-          <aside class="quote-card reveal tilt-card" aria-label="Philosophie de travail">
-            <span class="quote-mark" aria-hidden="true">“</span>
-            <p class="quote-text">Transformer un besoin concret en produit fiable, rapide et réellement utile au quotidien — c'est ce qui guide chacun de mes projets.</p>
-            <div class="quote-sign">
-              <span class="sign-script">Alpha Yaya</span>
-              <span class="sign-meta">Génie logiciel · Ouagadougou</span>
-            </div>
-          </aside>
-        </div>
-      </div>
-    </section>
-
-    <!-- CONTACT -->
-    <section class="section contact-section" id="contact" aria-labelledby="contact-title">
-      <div class="shell contact-grid reveal">
-        <div class="contact-lead">
-          <p class="eyebrow">CONTACT</p>
-          <h2 id="contact-title" class="display-title">TRAVAILLONS<br><span>ENSEMBLE.</span></h2>
-          <p class="muted-copy">Basé à Ouagadougou (Karpala). Ouvert aux collaborations, stages d'ingénieur et projets web ou mobiles.</p>
-        </div>
-
-        <div class="contact-channels">
-          <a class="channel-row" href="mailto:alphayayaouattara0@gmail.com">
-            <span class="channel-icon" aria-hidden="true">@</span>
-            <div>
-              <span class="channel-label">Email</span>
-              <span class="channel-val">alphayayaouattara0@gmail.com</span>
-            </div>
-            <span class="channel-arrow" aria-hidden="true">↗</span>
-          </a>
-          <a class="channel-row" href="tel:+22674431164">
-            <span class="channel-icon" aria-hidden="true">☎</span>
-            <div>
-              <span class="channel-label">Téléphone</span>
-              <span class="channel-val">+226 74 43 11 64</span>
-            </div>
-            <span class="channel-arrow" aria-hidden="true">↗</span>
-          </a>
-          <a class="channel-row" href="https://github.com/chenprof5-commits" target="_blank" rel="noopener noreferrer">
-            <span class="channel-icon" aria-hidden="true">⌘</span>
-            <div>
-              <span class="channel-label">GitHub</span>
-              <span class="channel-val">github.com/chenprof5-commits</span>
-            </div>
-            <span class="channel-arrow" aria-hidden="true">↗</span>
-          </a>
-        </div>
-
-        <div class="contact-card tilt-card">
-          <span class="contact-card-tag"><span class="live-dot"></span> DISPONIBLE · 2026</span>
-          <h3>CONSTRUISONS<br><span>DU CONCRET.</span></h3>
-          <a class="btn btn-primary" href="mailto:alphayayaouattara0@gmail.com">Envoyer un message <span aria-hidden="true">→</span></a>
-        </div>
-      </div>
-    </section>
-  </main>
-
-  <footer class="site-footer">
-    <div class="shell footer-inner">
-      <span>© 2026 Alpha Yaya Ouattara</span>
-      <span>Ouagadougou, Burkina Faso · Génie logiciel</span>
-      <a href="#top">Retour en haut ↑</a>
-    </div>
-  </footer>
+<section id="contact">
+  <div class="weave" aria-hidden="true"></div>
+  <div class="wrap">
+    <h2>Vous avez un projet ou un stage à proposer ?</h2>
+    <p>Je suis à Karpala, Ouagadougou. Écrivez-moi ou appelez-moi.</p>
+    <a class="mail" href="mailto:alphayayaouattara0@gmail.com">alphayayaouattara0@gmail.com</a>
+    <p class="actions"><button class="btn gold" id="copy" type="button">Copier l’adresse</button><a class="btn alt" href="tel:+22674431164">+226 74 43 11 64</a><a class="btn alt" href="https://github.com/chenprof5-commits" target="_blank" rel="noopener">GitHub</a></p>
+    <p id="status" role="status"></p>
+  </div>
+</section>
+</main>
+<footer>© 2026 Alpha Yaya Ouattara</footer>
 </body>
 </html>
