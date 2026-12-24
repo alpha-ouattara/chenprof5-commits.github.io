@@ -1,71 +1,100 @@
-(() => {
-  const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
-  const sections = [...document.querySelectorAll("main section[id]")];
-  const navLinks = [...document.querySelectorAll('.nav a[href^="#"]')];
-  const progress = document.querySelector(".scroll-progress");
-  let ticking = false;
+const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const progress = document.querySelector(".scroll-progress");
+
+// Scroll progress bar
+if (progress) {
   const updateProgress = () => {
-    const range = document.documentElement.scrollHeight - window.innerHeight;
-    progress.style.transform = `scaleX(${range > 0 ? window.scrollY / range : 0})`;
-    ticking = false;
+    const max = document.documentElement.scrollHeight - innerHeight;
+    progress.style.transform = `scaleX(${max > 0 ? Math.min(1, scrollY / max) : 0})`;
   };
-  window.addEventListener("scroll", () => {
-    if (!ticking) requestAnimationFrame(updateProgress);
-    ticking = true;
-  }, { passive: true });
   updateProgress();
+  addEventListener("scroll", updateProgress, { passive: true });
+  addEventListener("resize", updateProgress, { passive: true });
+}
 
-  if (!reducedMotion.matches && matchMedia("(hover: hover) and (pointer: fine)").matches) {
-    document.querySelectorAll(".project-card, .hero-visual").forEach((card) => {
-      card.addEventListener("pointermove", (event) => {
-        const rect = card.getBoundingClientRect();
-        card.style.setProperty("--pointer-x", `${((event.clientX - rect.left) / rect.width) * 100}%`);
-        card.style.setProperty("--pointer-y", `${((event.clientY - rect.top) / rect.height) * 100}%`);
-      });
-    });
-  }
+// Mobile navigation drawer
+const menuToggle = document.querySelector(".menu-toggle");
+const nav = document.querySelector("#primary-nav");
+if (menuToggle && nav) {
+  const closeMenu = () => {
+    nav.classList.remove("is-open");
+    menuToggle.setAttribute("aria-expanded", "false");
+  };
+  menuToggle.addEventListener("click", () => {
+    const open = nav.classList.toggle("is-open");
+    menuToggle.setAttribute("aria-expanded", String(open));
+  });
+  nav.querySelectorAll("a").forEach((link) => link.addEventListener("click", closeMenu));
+  addEventListener("keydown", (e) => { if (e.key === "Escape") closeMenu(); });
+}
 
-  if ("IntersectionObserver" in window) {
-    const navObserver = new IntersectionObserver((entries) => {
-      const visible = entries
-        .filter((entry) => entry.isIntersecting)
-        .sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0];
-      if (!visible) return;
-      navLinks.forEach((link) => {
-        if (link.hash === `#${visible.target.id}`) {
-          link.setAttribute("aria-current", "location");
+// Active nav link on scroll
+const navLinks = [...document.querySelectorAll(".nav a[href^='#']")];
+const sections = navLinks.map((a) => document.querySelector(a.getAttribute("href"))).filter(Boolean);
+if ("IntersectionObserver" in window && sections.length) {
+  const navObserver = new IntersectionObserver((entries) => {
+    entries.forEach((entry) => {
+      if (!entry.isIntersecting) return;
+      navLinks.forEach((a) => {
+        if (a.getAttribute("href") === `#${entry.target.id}`) {
+          a.setAttribute("aria-current", "location");
         } else {
-          link.removeAttribute("aria-current");
+          a.removeAttribute("aria-current");
         }
       });
-    }, { rootMargin: "-18% 0px -65% 0px" });
-    sections.forEach((section) => navObserver.observe(section));
-  }
+    });
+  }, { rootMargin: "-38% 0px -52% 0px" });
+  sections.forEach((s) => navObserver.observe(s));
+}
 
-  if (reducedMotion.matches || !("IntersectionObserver" in window)) return;
+// Project category filters
+const filterBtns = [...document.querySelectorAll(".filter-btn")];
+const workCards = [...document.querySelectorAll(".work-card")];
+filterBtns.forEach((btn) => {
+  btn.addEventListener("click", () => {
+    const filter = btn.dataset.filter;
+    filterBtns.forEach((b) => {
+      const active = b === btn;
+      b.classList.toggle("is-active", active);
+      b.setAttribute("aria-selected", String(active));
+    });
+    workCards.forEach((card) => {
+      const match = filter === "all" || card.dataset.category === filter;
+      card.classList.toggle("is-hidden", !match);
+    });
+  });
+});
 
-  const revealItems = [...document.querySelectorAll(".reveal")];
-  const revealObserver = new IntersectionObserver((entries, observer) => {
+// Reveal on scroll
+if (!reduced && "IntersectionObserver" in window) {
+  document.documentElement.classList.add("motion-ready");
+  const reveals = [...document.querySelectorAll(".reveal")];
+  reveals.forEach((el) => {
+    if (el.getBoundingClientRect().top > innerHeight * 0.94) el.classList.add("will-reveal");
+  });
+  const revealObserver = new IntersectionObserver((entries) => {
     entries.forEach((entry) => {
       if (!entry.isIntersecting) return;
       entry.target.classList.remove("will-reveal");
-      observer.unobserve(entry.target);
+      revealObserver.unobserve(entry.target);
     });
-  }, { rootMargin: "0px 0px -6% 0px", threshold: 0.01 });
+  }, { threshold: 0.08, rootMargin: "0px 0px -4% 0px" });
+  reveals.forEach((el) => revealObserver.observe(el));
+}
 
-  document.documentElement.classList.add("motion-ready");
-  revealItems.forEach((item, index) => {
-    item.style.setProperty("--reveal-delay", `${(index % 3) * 90}ms`);
-    // Elements already on screen remain readable from the first frame.
-    if (item.getBoundingClientRect().top > window.innerHeight * 0.92) {
-      item.classList.add("will-reveal");
-      revealObserver.observe(item);
-    }
+// Subtle counter animation for hero KPIs
+if (!reduced) {
+  document.querySelectorAll(".stat-num[data-count]").forEach((el) => {
+    const target = Number(el.dataset.count) || 0;
+    const suffix = el.dataset.suffix || "";
+    const duration = 900;
+    const start = performance.now();
+    const step = (now) => {
+      const p = Math.min(1, (now - start) / duration);
+      const val = Math.round(target * (1 - Math.pow(1 - p, 3)));
+      el.textContent = `${val}${suffix}`;
+      if (p < 1) requestAnimationFrame(step);
+    };
+    requestAnimationFrame(step);
   });
-
-  reducedMotion.addEventListener("change", (event) => {
-    if (!event.matches) return;
-    revealItems.forEach((item) => item.classList.remove("will-reveal"));
-    revealObserver.disconnect();
-  });
-})();
+}
