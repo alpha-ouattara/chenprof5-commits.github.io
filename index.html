@@ -9,10 +9,17 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="./style.css?v=4">
-  <script src="./script.js?v=4" defer></script>
+  <link rel="stylesheet" href="./style.css?v=5">
+  <script src="./script.js?v=5" defer></script>
 </head>
 <body>
+  <div class="preloader" id="preloader" aria-hidden="true">
+    <div class="preloader-inner">
+      <span class="preloader-mark">AY<span class="accent-dot">.</span></span>
+      <div class="preloader-bar"><span></span></div>
+    </div>
+  </div>
+  <div class="cursor-glow" aria-hidden="true"></div>
   <div class="scroll-progress" aria-hidden="true"></div>
   <a class="skip-link" href="#main">Aller au contenu</a>
 
@@ -49,9 +56,9 @@
 
       <div class="shell hero-grid">
         <div class="hero-left hero-enter hero-enter-1">
-          <p class="hero-script">Bonjour, je suis</p>
+          <p class="hero-script"><span class="mask-line">Bonjour, je suis</span></p>
           <h1 id="hero-title" class="hero-name">
-            ALPHA YAYA<span class="accent-dot">.</span>
+            <span class="mask-line">ALPHA YAYA<span class="accent-dot">.</span></span>
           </h1>
           <p class="hero-role">ÉLÈVE INGÉNIEUR · GÉNIE LOGICIEL</p>
           <p class="hero-desc">Je conçois des applications web, mobiles et des solutions numériques concrètes depuis l'École Polytechnique de Ouagadougou.</p>
@@ -375,7 +382,7 @@
           <a class="btn btn-primary" href="https://smartbudget-bf.vercel.app/download" target="_blank" rel="noopener noreferrer">Télécharger SmartBudget BF <span aria-hidden="true">↗</span></a>
         </div>
 
-        <div class="demo-stage reveal">
+        <div class="demo-stage reveal reveal-wipe">
           <div class="video-frame">
             <video class="project-video" controls playsinline webkit-playsinline preload="metadata" poster="./smartbudget-poster.jpg">
               <source src="./smartbudget-demo.mp4" type="video/mp4">
@@ -443,7 +450,7 @@
             </div>
           </div>
 
-          <aside class="quote-card reveal" aria-label="Philosophie de travail">
+          <aside class="quote-card reveal tilt-card" aria-label="Philosophie de travail">
             <span class="quote-mark" aria-hidden="true">“</span>
             <p class="quote-text">Transformer un besoin concret en produit fiable, rapide et réellement utile au quotidien — c'est ce qui guide chacun de mes projets.</p>
             <div class="quote-sign">
@@ -545,8 +552,8 @@
           </a>
         </div>
 
-        <div class="contact-card">
-          <span class="contact-card-tag">DISPONIBLE · 2026</span>
+        <div class="contact-card tilt-card">
+          <span class="contact-card-tag"><span class="live-dot"></span> DISPONIBLE · 2026</span>
           <h3>CONSTRUISONS<br><span>DU CONCRET.</span></h3>
           <a class="btn btn-primary" href="mailto:alphayayaouattara0@gmail.com">Envoyer un message <span aria-hidden="true">→</span></a>
         </div>
